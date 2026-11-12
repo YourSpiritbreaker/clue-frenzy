@@ -154,6 +154,35 @@ input[type=range]{width:100%;accent-color:var(--yellow);height:34px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111a3d;border:2px solid var(--yellow);padding:12px 16px;border-radius:14px;z-index:60;font-size:16px;max-width:90vw;text-align:center}
 .cwlist .chip{font-size:14px}
 
+/* Clocks */
+.bignum{font-family:var(--display);font-size:clamp(64px,22vw,120px);line-height:1;text-align:center;margin:6px 0;transition:color .3s}
+.bignum.sm{font-size:56px}
+.ringwrap{position:relative;width:150px;height:150px;margin:6px auto}
+.ringwrap.sm{width:96px;height:96px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .rt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:44px}
+.ringwrap.sm .rt{font-size:28px}
+.ringhidden{animation:pulse 1s infinite}
+.roundlbl{text-align:center;font-size:15px;color:var(--muted);margin-top:6px}
+.roundlbl b{color:#fff}
+.sd{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;margin-left:6px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:56px;height:52px;border-radius:14px;background:#0d1430;border:2px solid var(--line);font-size:28px}
+.stepper .val{font-family:var(--display);font-size:44px;min-width:80px;text-align:center;color:var(--yellow)}
+input.code::placeholder{font-family:var(--body);font-size:18px;letter-spacing:1px;color:#56609a}
+.gp{text-align:center;font-size:16px;color:var(--muted);margin:2px 0 10px}
+.gp b{color:var(--yellow);font-family:var(--display);font-size:22px;font-weight:400}
+.wb{font-size:14px;color:var(--cyan);min-height:18px;margin-top:6px}
+table.pt{width:100%;border-collapse:collapse;font-size:15px}
+table.pt th{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);text-align:center;padding:6px 4px}
+table.pt th:first-child,table.pt td:first-child{text-align:left}
+table.pt td{padding:8px 4px;border-top:1px solid #ffffff14;text-align:center}
+body.tv table.pt{font-size:24px}
+.lb details{background:#0d1430;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.lb summary{display:flex;gap:8px;align-items:center;list-style:none;cursor:pointer}
+.lb summary::-webkit-details-marker{display:none}
+.lb .hist{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+
 /* TV */
 body.tv .bigcode{font-size:120px}
 body.tv .score .pts{font-size:80px}
@@ -185,6 +214,15 @@ body.tv .log span{font-size:22px;padding:8px 14px}
   </div>
 </div>
 
+<!-- Player stats sheet -->
+<div id="statsSheet" class="sheet hidden">
+  <div class="panel col">
+    <div class="row"><h2 class="grow">🏆 Player Stats</h2><button class="iconbtn" data-close="statsSheet">✕</button></div>
+    <div id="statsBody" class="lb"><p class="muted">Loading…</p></div>
+    <p class="hint">Stats belong to your phone, not your nickname, so you can change your name anytime. Tap a player to see their recent games.</p>
+  </div>
+</div>
+
 <!-- Custom words sheet -->
 <div id="customSheet" class="sheet hidden">
   <div class="panel col">
@@ -206,65 +244,7 @@ body.tv .log span{font-size:22px;padding:8px 14px}
 
 <!-- Starter word bank (JSON) -->
 <script type="application/json" id="wordbank">
-{"version":1,"categories":["Animals","Food & Drink","Places","Things","Actions","Sports & Games","Jobs","Fantasy & Fun","Nature","Grown-Up Life"],
-"words":[
-{"w":"Elephant","c":"Animals","d":"Easy","ff":true},{"w":"Giraffe","c":"Animals","d":"Easy","ff":true},{"w":"Penguin","c":"Animals","d":"Easy","ff":true},
-{"w":"Kangaroo","c":"Animals","d":"Easy","ff":true},{"w":"Butterfly","c":"Animals","d":"Easy","ff":true},{"w":"Dolphin","c":"Animals","d":"Easy","ff":true},
-{"w":"Octopus","c":"Animals","d":"Medium","ff":true},{"w":"Flamingo","c":"Animals","d":"Medium","ff":true},{"w":"Porcupine","c":"Animals","d":"Medium","ff":true},
-{"w":"Chameleon","c":"Animals","d":"Medium","ff":true},{"w":"Hedgehog","c":"Animals","d":"Medium","ff":true},{"w":"Platypus","c":"Animals","d":"Medium","ff":true},
-{"w":"Narwhal","c":"Animals","d":"Hard","ff":true},{"w":"Axolotl","c":"Animals","d":"Hard","ff":true},{"w":"Pangolin","c":"Animals","d":"Hard","ff":true},
-{"w":"Armadillo","c":"Animals","d":"Hard","ff":true},{"w":"Barracuda","c":"Animals","d":"Hard","ff":true},{"w":"Sloth","c":"Animals","d":"Hard","ff":true},
-{"w":"Pizza","c":"Food & Drink","d":"Easy","ff":true},{"w":"Pancake","c":"Food & Drink","d":"Easy","ff":true},{"w":"Banana","c":"Food & Drink","d":"Easy","ff":true},
-{"w":"Popcorn","c":"Food & Drink","d":"Easy","ff":true},{"w":"Ice Cream","c":"Food & Drink","d":"Easy","ff":true},{"w":"Sandwich","c":"Food & Drink","d":"Easy","ff":true},
-{"w":"Guacamole","c":"Food & Drink","d":"Medium","ff":true},{"w":"Meatball","c":"Food & Drink","d":"Medium","ff":true},{"w":"Lasagna","c":"Food & Drink","d":"Medium","ff":true},
-{"w":"Pretzel","c":"Food & Drink","d":"Medium","ff":true},{"w":"Smoothie","c":"Food & Drink","d":"Medium","ff":true},{"w":"Burrito","c":"Food & Drink","d":"Medium","ff":true},
-{"w":"Bruschetta","c":"Food & Drink","d":"Hard","ff":true},{"w":"Kombucha","c":"Food & Drink","d":"Hard","ff":true},{"w":"Soufflé","c":"Food & Drink","d":"Hard","ff":true},
-{"w":"Espresso","c":"Food & Drink","d":"Hard","ff":true},{"w":"Tiramisu","c":"Food & Drink","d":"Hard","ff":true},{"w":"Fondue","c":"Food & Drink","d":"Hard","ff":true},
-{"w":"Beach","c":"Places","d":"Easy","ff":true},{"w":"School","c":"Places","d":"Easy","ff":true},{"w":"Airport","c":"Places","d":"Easy","ff":true},
-{"w":"Library","c":"Places","d":"Easy","ff":true},{"w":"Zoo","c":"Places","d":"Easy","ff":true},{"w":"Hospital","c":"Places","d":"Easy","ff":true},
-{"w":"Lighthouse","c":"Places","d":"Medium","ff":true},{"w":"Volcano","c":"Places","d":"Medium","ff":true},{"w":"Castle","c":"Places","d":"Medium","ff":true},
-{"w":"Desert","c":"Places","d":"Medium","ff":true},{"w":"Bowling Alley","c":"Places","d":"Medium","ff":true},{"w":"Water Park","c":"Places","d":"Medium","ff":true},
-{"w":"Stonehenge","c":"Places","d":"Hard","ff":true},{"w":"Great Wall of China","c":"Places","d":"Hard","ff":true},{"w":"Mount Everest","c":"Places","d":"Hard","ff":true},
-{"w":"Grand Canyon","c":"Places","d":"Hard","ff":true},{"w":"Antarctica","c":"Places","d":"Hard","ff":true},{"w":"Atlantis","c":"Places","d":"Hard","ff":true},
-{"w":"Umbrella","c":"Things","d":"Easy","ff":true},{"w":"Toothbrush","c":"Things","d":"Easy","ff":true},{"w":"Pillow","c":"Things","d":"Easy","ff":true},
-{"w":"Backpack","c":"Things","d":"Easy","ff":true},{"w":"Scissors","c":"Things","d":"Easy","ff":true},{"w":"Ladder","c":"Things","d":"Easy","ff":true},
-{"w":"Trampoline","c":"Things","d":"Medium","ff":true},{"w":"Telescope","c":"Things","d":"Medium","ff":true},{"w":"Lawn Mower","c":"Things","d":"Medium","ff":true},
-{"w":"Hourglass","c":"Things","d":"Medium","ff":true},{"w":"Compass","c":"Things","d":"Medium","ff":true},{"w":"Snow Globe","c":"Things","d":"Medium","ff":true},
-{"w":"Metronome","c":"Things","d":"Hard","ff":true},{"w":"Kaleidoscope","c":"Things","d":"Hard","ff":true},{"w":"Stethoscope","c":"Things","d":"Hard","ff":true},
-{"w":"Periscope","c":"Things","d":"Hard","ff":true},{"w":"Sundial","c":"Things","d":"Hard","ff":true},{"w":"Abacus","c":"Things","d":"Hard","ff":true},
-{"w":"Dancing","c":"Actions","d":"Easy","ff":true},{"w":"Sneezing","c":"Actions","d":"Easy","ff":true},{"w":"Swimming","c":"Actions","d":"Easy","ff":true},
-{"w":"Jumping","c":"Actions","d":"Easy","ff":true},{"w":"Sleeping","c":"Actions","d":"Easy","ff":true},{"w":"Whistling","c":"Actions","d":"Easy","ff":true},
-{"w":"Juggling","c":"Actions","d":"Medium","ff":true},{"w":"Skydiving","c":"Actions","d":"Medium","ff":true},{"w":"Moonwalking","c":"Actions","d":"Medium","ff":true},
-{"w":"Knitting","c":"Actions","d":"Medium","ff":true},{"w":"Gargling","c":"Actions","d":"Medium","ff":true},{"w":"Tiptoeing","c":"Actions","d":"Medium","ff":true},
-{"w":"Procrastinating","c":"Actions","d":"Hard","ff":true},{"w":"Hibernating","c":"Actions","d":"Hard","ff":true},{"w":"Meditating","c":"Actions","d":"Hard","ff":true},
-{"w":"Eavesdropping","c":"Actions","d":"Hard","ff":true},{"w":"Sleepwalking","c":"Actions","d":"Hard","ff":true},{"w":"Haggling","c":"Actions","d":"Hard","ff":true},
-{"w":"Soccer","c":"Sports & Games","d":"Easy","ff":true},{"w":"Basketball","c":"Sports & Games","d":"Easy","ff":true},{"w":"Hide and Seek","c":"Sports & Games","d":"Easy","ff":true},
-{"w":"Tag","c":"Sports & Games","d":"Easy","ff":true},{"w":"Bowling","c":"Sports & Games","d":"Easy","ff":true},{"w":"Tennis","c":"Sports & Games","d":"Easy","ff":true},
-{"w":"Hula Hoop","c":"Sports & Games","d":"Medium","ff":true},{"w":"Dodgeball","c":"Sports & Games","d":"Medium","ff":true},{"w":"Tug of War","c":"Sports & Games","d":"Medium","ff":true},
-{"w":"Surfing","c":"Sports & Games","d":"Medium","ff":true},{"w":"Archery","c":"Sports & Games","d":"Medium","ff":true},{"w":"Chess","c":"Sports & Games","d":"Medium","ff":true},
-{"w":"Curling","c":"Sports & Games","d":"Hard","ff":true},{"w":"Fencing","c":"Sports & Games","d":"Hard","ff":true},{"w":"Water Polo","c":"Sports & Games","d":"Hard","ff":true},
-{"w":"Biathlon","c":"Sports & Games","d":"Hard","ff":true},{"w":"Lacrosse","c":"Sports & Games","d":"Hard","ff":true},{"w":"Pole Vault","c":"Sports & Games","d":"Hard","ff":true},
-{"w":"Teacher","c":"Jobs","d":"Easy","ff":true},{"w":"Doctor","c":"Jobs","d":"Easy","ff":true},{"w":"Firefighter","c":"Jobs","d":"Easy","ff":true},
-{"w":"Chef","c":"Jobs","d":"Easy","ff":true},{"w":"Pilot","c":"Jobs","d":"Easy","ff":true},{"w":"Farmer","c":"Jobs","d":"Easy","ff":true},
-{"w":"Astronaut","c":"Jobs","d":"Medium","ff":true},{"w":"Plumber","c":"Jobs","d":"Medium","ff":true},{"w":"Lifeguard","c":"Jobs","d":"Medium","ff":true},
-{"w":"Magician","c":"Jobs","d":"Medium","ff":true},{"w":"Librarian","c":"Jobs","d":"Medium","ff":true},{"w":"Detective","c":"Jobs","d":"Medium","ff":true},
-{"w":"Archaeologist","c":"Jobs","d":"Hard","ff":true},{"w":"Veterinarian","c":"Jobs","d":"Hard","ff":true},{"w":"Meteorologist","c":"Jobs","d":"Hard","ff":true},
-{"w":"Locksmith","c":"Jobs","d":"Hard","ff":true},{"w":"Sommelier","c":"Jobs","d":"Hard","ff":false},{"w":"Bouncer","c":"Jobs","d":"Hard","ff":false},
-{"w":"Superhero","c":"Fantasy & Fun","d":"Easy","ff":true},{"w":"Dinosaur","c":"Fantasy & Fun","d":"Easy","ff":true},{"w":"Robot","c":"Fantasy & Fun","d":"Easy","ff":true},
-{"w":"Pirate","c":"Fantasy & Fun","d":"Easy","ff":true},{"w":"Unicorn","c":"Fantasy & Fun","d":"Easy","ff":true},{"w":"Snowman","c":"Fantasy & Fun","d":"Easy","ff":true},
-{"w":"Zombie","c":"Fantasy & Fun","d":"Medium","ff":true},{"w":"Time Machine","c":"Fantasy & Fun","d":"Medium","ff":true},{"w":"Treasure Map","c":"Fantasy & Fun","d":"Medium","ff":true},
-{"w":"Ninja","c":"Fantasy & Fun","d":"Medium","ff":true},{"w":"Haunted House","c":"Fantasy & Fun","d":"Medium","ff":true},{"w":"Werewolf","c":"Fantasy & Fun","d":"Medium","ff":true},
-{"w":"Black Hole","c":"Fantasy & Fun","d":"Hard","ff":true},{"w":"Déjà Vu","c":"Fantasy & Fun","d":"Hard","ff":true},{"w":"Bigfoot","c":"Fantasy & Fun","d":"Hard","ff":true},
-{"w":"Loch Ness Monster","c":"Fantasy & Fun","d":"Hard","ff":true},{"w":"Conspiracy Theory","c":"Fantasy & Fun","d":"Hard","ff":true},{"w":"Selfie Stick","c":"Fantasy & Fun","d":"Hard","ff":true},
-{"w":"Rainbow","c":"Nature","d":"Easy","ff":true},{"w":"Thunder","c":"Nature","d":"Easy","ff":true},{"w":"Snowflake","c":"Nature","d":"Easy","ff":true},
-{"w":"Sunflower","c":"Nature","d":"Easy","ff":true},{"w":"Tornado","c":"Nature","d":"Medium","ff":true},{"w":"Waterfall","c":"Nature","d":"Medium","ff":true},
-{"w":"Glacier","c":"Nature","d":"Medium","ff":true},{"w":"Avalanche","c":"Nature","d":"Medium","ff":true},{"w":"Northern Lights","c":"Nature","d":"Hard","ff":true},
-{"w":"Solar Eclipse","c":"Nature","d":"Hard","ff":true},{"w":"Quicksand","c":"Nature","d":"Hard","ff":true},{"w":"Coral Reef","c":"Nature","d":"Hard","ff":true},
-{"w":"Hangover","c":"Grown-Up Life","d":"Medium","ff":false},{"w":"Tax Return","c":"Grown-Up Life","d":"Medium","ff":false},{"w":"Mortgage","c":"Grown-Up Life","d":"Medium","ff":false},
-{"w":"Speed Dating","c":"Grown-Up Life","d":"Medium","ff":false},{"w":"Happy Hour","c":"Grown-Up Life","d":"Medium","ff":false},{"w":"Breakup","c":"Grown-Up Life","d":"Medium","ff":false},
-{"w":"Midlife Crisis","c":"Grown-Up Life","d":"Hard","ff":false},{"w":"Cocktail","c":"Grown-Up Life","d":"Hard","ff":false},{"w":"Bachelor Party","c":"Grown-Up Life","d":"Hard","ff":false},
-{"w":"Wine Tasting","c":"Grown-Up Life","d":"Hard","ff":false},{"w":"Blind Date","c":"Grown-Up Life","d":"Hard","ff":false},{"w":"Jury Duty","c":"Grown-Up Life","d":"Hard","ff":false}
-]}
+{"version": 2, "categories": ["All Food", "Famous Fictional Characters", "Arena Rock", "Modern Life", "Biggest Trends", "Toybox", "Movies & TV", "Cool People I Know Of"], "words": [{"w": "Pizza", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Tacos", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Cheeseburger", "c": "All Food", "d": "Easy", "ff": true}, {"w": "French Fries", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Pancakes", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Hot Dog", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Spaghetti", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Ice Cream", "c": "All Food", "d": "Easy", "ff": true}, {"w": "Buffalo Wings", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Sushi", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Mac and Cheese", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Grilled Cheese", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Drive-Thru", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Food Truck", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Buffet", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Doughnut", "c": "All Food", "d": "Medium", "ff": true}, {"w": "Brunch", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Leftovers", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Food Coma", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Potluck", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Doggy Bag", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Tailgate", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Hangry", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Secret Recipe", "c": "All Food", "d": "Hard", "ff": true}, {"w": "Mickey Mouse", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "SpongeBob", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Batman", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Spider-Man", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Harry Potter", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Darth Vader", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Homer Simpson", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Scooby-Doo", "c": "Famous Fictional Characters", "d": "Easy", "ff": true}, {"w": "Shrek", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Sherlock Holmes", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Indiana Jones", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "James Bond", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Wonder Woman", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "The Grinch", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Willy Wonka", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Forrest Gump", "c": "Famous Fictional Characters", "d": "Medium", "ff": true}, {"w": "Gollum", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Jack Sparrow", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Mario", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Wicked Witch", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Freddy Krueger", "c": "Famous Fictional Characters", "d": "Hard", "ff": false}, {"w": "Hermione", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Yoda", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Iron Man", "c": "Famous Fictional Characters", "d": "Hard", "ff": true}, {"w": "Air Guitar", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Guitar Solo", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Headbanging", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Mosh Pit", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Leather Jacket", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Drum Solo", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Rock Star", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Encore", "c": "Arena Rock", "d": "Easy", "ff": true}, {"w": "Bon Jovi", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Def Leppard", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Guns N' Roses", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "KISS", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Aerosmith", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Journey", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Van Halen", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Power Ballad", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Livin' on a Prayer", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Sweet Child O' Mine", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Don't Stop Believin'", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Pour Some Sugar on Me", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "We're Not Gonna Take It", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Eye of the Tiger", "c": "Arena Rock", "d": "Medium", "ff": true}, {"w": "Mötley Crüe", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Whitesnake", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Twisted Sister", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Spandex", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Hairspray", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Tour Bus", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Backstage Pass", "c": "Arena Rock", "d": "Hard", "ff": true}, {"w": "Groupie", "c": "Arena Rock", "d": "Hard", "ff": false}, {"w": "Smartphone", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Selfie", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Wi-Fi", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Text Message", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Netflix", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Uber", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Online Shopping", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Password", "c": "Modern Life", "d": "Easy", "ff": true}, {"w": "Group Chat", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Video Call", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Self-Checkout", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Phone Charger", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Streaming", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Smart Watch", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Delivery Driver", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Spam Email", "c": "Modern Life", "d": "Medium", "ff": true}, {"w": "Autocorrect", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Low Battery", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Left on Read", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Screen Time", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Subscription", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Work From Home", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Doomscrolling", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Smart Speaker", "c": "Modern Life", "d": "Hard", "ff": true}, {"w": "Tattoo", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Yoga", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Karaoke", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Hashtag", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Emoji", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Fidget Spinner", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Pickleball", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Energy Drink", "c": "Biggest Trends", "d": "Easy", "ff": true}, {"w": "Ice Bucket Challenge", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Air Fryer", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Electric Scooter", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Avocado Toast", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Podcast", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Crocs", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Skinny Jeans", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Tie-Dye", "c": "Biggest Trends", "d": "Medium", "ff": true}, {"w": "Planking", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Flash Mob", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Keto Diet", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Man Bun", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Fanny Pack", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Ugly Sweater", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Cold Plunge", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "Influencer", "c": "Biggest Trends", "d": "Hard", "ff": true}, {"w": "LEGO", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Barbie", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Slinky", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Yo-Yo", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Teddy Bear", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Play-Doh", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Frisbee", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Hot Wheels", "c": "Toybox", "d": "Easy", "ff": true}, {"w": "Rubik's Cube", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Etch A Sketch", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Nerf Gun", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Mr. Potato Head", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Jack-in-the-Box", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Magic 8 Ball", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Lite-Brite", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Super Soaker", "c": "Toybox", "d": "Medium", "ff": true}, {"w": "Furby", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Tamagotchi", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Lincoln Logs", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Operation", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Hungry Hungry Hippos", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Silly Putty", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Easy-Bake Oven", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Transformers", "c": "Toybox", "d": "Hard", "ff": true}, {"w": "Star Wars", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Jaws", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Titanic", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Friends", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "The Simpsons", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Jurassic Park", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Toy Story", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Ghostbusters", "c": "Movies & TV", "d": "Easy", "ff": true}, {"w": "Back to the Future", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Top Gun", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Home Alone", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "The Office", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Seinfeld", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Rocky", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Grease", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "Stranger Things", "c": "Movies & TV", "d": "Medium", "ff": true}, {"w": "The Godfather", "c": "Movies & TV", "d": "Hard", "ff": false}, {"w": "The Matrix", "c": "Movies & TV", "d": "Hard", "ff": true}, {"w": "Wizard of Oz", "c": "Movies & TV", "d": "Hard", "ff": true}, {"w": "Dirty Dancing", "c": "Movies & TV", "d": "Hard", "ff": true}, {"w": "Die Hard", "c": "Movies & TV", "d": "Hard", "ff": false}, {"w": "Breaking Bad", "c": "Movies & TV", "d": "Hard", "ff": false}, {"w": "Pulp Fiction", "c": "Movies & TV", "d": "Hard", "ff": false}, {"w": "Game of Thrones", "c": "Movies & TV", "d": "Hard", "ff": false}, {"w": "Scott", "c": "Cool People I Know Of", "d": "Easy", "ff": true}, {"w": "Stefanie", "c": "Cool People I Know Of", "d": "Easy", "ff": true}, {"w": "Ryan", "c": "Cool People I Know Of", "d": "Easy", "ff": true}, {"w": "Tyler", "c": "Cool People I Know Of", "d": "Easy", "ff": true}, {"w": "Eddie Vedder", "c": "Cool People I Know Of", "d": "Medium", "ff": true}, {"w": "Keanu Reeves", "c": "Cool People I Know Of", "d": "Medium", "ff": true}, {"w": "Bono", "c": "Cool People I Know Of", "d": "Medium", "ff": true}, {"w": "Christopher Walken", "c": "Cool People I Know Of", "d": "Medium", "ff": true}]}
 </script>
 
 <script type="module">
@@ -317,11 +297,16 @@ const DEFAULT_SETTINGS = {
   timer: 60,              // 45 | 60 | 90 | "random"
   wordLimit: false,       // 15s per word
   skipMode: "unlimited",  // "unlimited" | "max3" | "penalty"
-  target: 7,
-  cats: BANK.categories.filter(c => c !== "Grown-Up Life"),
+  rounds: 5,              // 1–20
+  clock: "bar",           // "bar" | "numbers" | "ring"
+  tick: "beep",           // "beep" | "clock" | "heartbeat" | "bloop" | "off"
+  buzz: "classic",        // "classic" | "horn" | "fail" | "alarm" | "boom"
+  cats: BANK.categories.slice(),
   diffs: ["Easy", "Medium", "Hard"],
   ffOnly: false
 };
+const G = "rooms/_global"; // shared stats live here (covered by the same database rule as rooms)
+const nameKey = n => String(n).trim().toLowerCase().replace(/[.#$\[\]\/]/g, "_").slice(0, 40) || "_";
 
 // =====================================================================
 //  BACKENDS — same tiny API for Firebase and the local demo
@@ -346,6 +331,7 @@ async function makeFirebaseBackend() {
     remove: p => D.remove(r(p)),
     on(p, cb) { return D.onValue(r(p), s => cb(s.val())); },
     async transact(p, fn) { const res = await D.runTransaction(r(p), cur => { if (cur == null) return; return fn(cur); }, { applyLocally: true }); return res.committed; },
+    async transactRaw(p, fn) { const res = await D.runTransaction(r(p), cur => fn(cur)); return res.committed; },
     presence(p) { // mark online/offline
       const set = v => { if (v) { D.set(r(p), true); D.onDisconnect(r(p)).set(false); } };
       connected.cbs.push(set); set(connected.v);
@@ -381,6 +367,7 @@ function makeLocalBackend() {
     remove: async p => { setAt(p, null); commit(); },
     on(p, cb) { const l = { p, cb, last: undefined }; listeners.add(l); setTimeout(() => { const v = clone(getAt(p)); l.last = JSON.stringify(v); cb(v ?? null); }); return () => listeners.delete(l); },
     async transact(p, fn) { const cur = clone(getAt(p)); if (cur == null) return false; const nv = fn(cur); if (nv === undefined) return false; setAt(p, nv); commit(); return true; },
+    async transactRaw(p, fn) { const nv = fn(clone(getAt(p)) ?? null); if (nv === undefined) return false; setAt(p, nv); commit(); return true; },
     presence(p) { setAt(p, true); commit(); return () => {}; },
     onConn(cb) { cb(true); }
   };
@@ -412,6 +399,43 @@ const Snd = {
   skip() { this.tone(420, .2, "sawtooth", .25, 0, 200); },
   wordOut() { this.tone(300, .25, "square", .25, 0, 150); },
   buzzer() { [110, 116.5, 233].forEach(f => this.tone(f, 1.1, "sawtooth", .35)); },
+  noise(dur = .05, gain = .4, delay = 0, f0 = 2000, f1, type = "bandpass") {
+    if (!this.ctx || this.muted || this.vol === 0) return;
+    const c = this.ctx, t = c.currentTime + delay;
+    if (!this.nbuf) { this.nbuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const src = c.createBufferSource(), flt = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.nbuf; flt.type = type; flt.frequency.setValueAtTime(f0, t); if (f1) flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt); flt.connect(g); g.connect(this.master); src.start(t); src.stop(t + dur + .05);
+  },
+  vib(freq, dur, type = "sawtooth", gain = .3, delay = 0, depth = .015, rate = 6) {
+    if (!this.ctx || this.muted || this.vol === 0) return;
+    const c = this.ctx, t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    o.type = type; o.frequency.value = freq; l.frequency.value = rate; lg.gain.value = freq * depth; l.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .03); g.gain.setValueAtTime(gain, t + dur * .75); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(t); l.start(t); o.stop(t + dur + .05); l.stop(t + dur + .05);
+  },
+  // Countdown tick in the chosen style. frac = fraction of time left (1 → 0), n = tick counter
+  tickStyle(style, frac, n) {
+    const urgent = frac < .2;
+    switch (style) {
+      case "off": return;
+      case "clock": this.noise(.04, .9, 0, n % 2 ? 3200 : 2100, null, "bandpass"); break;
+      case "heartbeat": this.tone(urgent ? 70 : 58, .13, "sine", .95); this.tone(urgent ? 64 : 52, .13, "sine", .7, .17); break;
+      case "bloop": { const f = 380 + (1 - frac) * 900; this.tone(f, .08, "sine", .45, 0, f * 1.6); break; }
+      default: this.tick(urgent);
+    }
+  },
+  tickInterval(style, frac) { return style === "heartbeat" ? 330 + 670 * frac : 160 + 840 * frac; },
+  buzz(style) {
+    switch (style) {
+      case "horn": [440, 554, 659, 880].forEach(f => this.vib(f, 1.4, "sawtooth", .16, 0, .012, 7)); break;
+      case "fail": [[392, 0, .42], [370, .45, .42], [349, .9, .42], [330, 1.35, 1.2]].forEach(([f, d, l], i) => this.vib(f, l, "triangle", .5, d, i === 3 ? .03 : .008, i === 3 ? 5 : 6)); break;
+      case "alarm": for (let i = 0; i < 12; i++) this.tone(i % 2 ? 660 : 880, .11, "square", .22, i * .12); break;
+      case "boom": this.noise(1.8, .9, 0, 2500, 60, "lowpass"); this.tone(90, 1.3, "sine", .9, 0, 28); break;
+      default: this.buzzer();
+    }
+  },
   win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, i === 5 ? .7 : .18, "triangle", .5, i * .15)); }
 };
 const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
@@ -467,7 +491,8 @@ function allCategories(room) {
 //  GAME LOGIC (pure-ish: mutate a copy of state inside transactions)
 // =====================================================================
 function assignGiver(s, room, team) {
-  const list = teamList(room, team); s.team = team;
+  const all = teamList(room, team), on = all.filter(id => room.players[id].online !== false);
+  const list = on.length ? on : all; s.team = team; // skip players whose phones are offline when possible
   if (!list.length) { s.giver = null; return s; }
   s.rot = s.rot || { A: 0, B: 0 };
   const i = (s.rot[team] || 0) % list.length; s.rot[team] = (s.rot[team] || 0) + 1;
@@ -479,6 +504,66 @@ function nextWord(s, now, cfg) {
   s.wordEndsAt = cfg.wordLimit ? Math.max(now, s.lockUntil || 0) + 15000 : 0;
   return s;
 }
+// ---------- Permanent player profiles (stats survive name changes) ----------
+// Each phone gets a permanent profile id + a 4-character player code (to move stats to a new phone).
+// In offline demo mode, each tab acts as its own phone.
+const profStore = () => (S.be && S.be.kind === "local") ? sess : store;
+const myProfile = () => profStore().get("cf_profile", null);
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const randCode = () => Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+const STAT_KEYS = ["games", "wins", "got", "skip", "held", "a", "b"];
+async function ensureProfile(name) {
+  let prof = myProfile();
+  if (!prof) {
+    const id = rid(14); let code = null;
+    for (let i = 0; i < 12 && !code; i++) { const c = randCode(); if (await S.be.transactRaw(`${G}/codes/${c}`, cur => cur ? undefined : id)) code = c; }
+    prof = { id, code }; profStore().set("cf_profile", prof);
+    await S.be.update(`${G}/players/${id}`, { name, code, created: S.be.now() });
+  } else {
+    await S.be.update(`${G}/players/${prof.id}`, { name, code: prof.code });
+  }
+  await claimLegacy(prof.id, name).catch(console.warn);
+  return prof;
+}
+// Older versions saved stats by nickname. The first phone to play as that name absorbs them.
+async function claimLegacy(id, name) {
+  let legacy = null;
+  const ok = await S.be.transactRaw(`${G}/profiles/${nameKey(name)}`, cur => {
+    if (!cur) return null;
+    if (cur.claimedBy || !cur.games) return;
+    legacy = clone(cur); cur.claimedBy = id; return cur;
+  });
+  if (!ok || !legacy) return;
+  await S.be.transactRaw(`${G}/players/${id}`, cur => {
+    cur = cur || {};
+    STAT_KEYS.forEach(k => cur[k] = (cur[k] || 0) + (legacy[k] || 0));
+    cur.history = (cur.history || []).concat(legacy.history || []).sort((x, y) => y.t - x.t).slice(0, 10);
+    cur.lastTeam = cur.lastTeam || legacy.lastTeam; cur.name = cur.name || name;
+    return cur;
+  });
+}
+async function renameMe(newName) {
+  newName = newName.trim().slice(0, 16); if (!newName) return toast("Enter a name");
+  const clash = Object.entries(players()).find(([id, p]) => id !== S.pid && p.name.toLowerCase() === newName.toLowerCase());
+  if (clash) return toast(`"${newName}" is already taken in this room`);
+  await S.be.update(`${A.path()}/players/${S.pid}`, { name: newName });
+  const prof = myProfile(); if (prof) await S.be.update(`${G}/players/${prof.id}`, { name: newName });
+  store.set("cf_name", newName); toast(`You're now ${newName} — your stats came with you`);
+}
+async function useCode(code) {
+  code = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 4) return toast("Player codes are 4 characters");
+  const id = await S.be.get(`${G}/codes/${code}`);
+  if (!id) return toast("No player found with code " + code);
+  const p = await S.be.get(`${G}/players/${id}`) || {};
+  profStore().set("cf_profile", { id, code });
+  if (p.name) store.set("cf_name", p.name);
+  toast(`Welcome back, ${p.name || "player"}! Your stats are linked to this device.`);
+  openStats(); if (!S.code) render();
+}
+
+function bump(s, pid, k) { if (!pid) return; s.ps = s.ps || {}; s.ps[pid] = s.ps[pid] || { got: 0, skip: 0, held: 0 }; s.ps[pid][k] = (s.ps[pid][k] || 0) + 1; }
+const totalRounds = (s, cfg) => Number(cfg.rounds || 5) + (s.extra || 0);
 function pushLog(s, entry) { s.log = (s.log || []).concat([entry]).slice(-40); }
 const curWord = () => { const d = R().deck || []; return d.length ? d[(st().di || 0) % d.length] : { w: "—", c: "" }; };
 
@@ -488,7 +573,7 @@ const A = { // actions
     const be = S.be; let code;
     for (let i = 0; i < 12; i++) { code = Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join(""); if (!(await be.get(`rooms/${code}/hostId`))) break; }
     const room = { createdAt: be.now(), hostId: S.pid, settings: DEFAULT_SETTINGS, players: {}, state: { phase: "lobby", scores: { A: 0, B: 0 } } };
-    if (!tvOnly) room.players[S.pid] = { name, team: "A", joinedAt: be.now(), online: true };
+    if (!tvOnly) { const prof = await ensureProfile(name); room.players[S.pid] = { name, uid: prof.id, team: "A", joinedAt: be.now(), online: true }; }
     const saved = store.get("cf_custom", {}); if (Object.keys(saved).length) room.custom = saved;
     await be.set(`rooms/${code}`, room);
     enterRoom(code, tvOnly ? "tv" : "player");
@@ -498,16 +583,19 @@ const A = { // actions
     const room = await be.get(`rooms/${code}`);
     if (!room || !room.hostId) return toast("Room " + code + " not found 🤔");
     const ps = realPlayers(room.players);
-    // Reclaim a seat if the same nickname rejoins (phone refreshed / switched browsers)
-    const existing = Object.entries(ps).find(([id, p]) => p.name.toLowerCase() === name.toLowerCase());
-    if (existing && existing[0] !== S.pid) {
-      if (existing[1].online) return toast(`"${name}" is already in this room — pick another nickname`);
-      S.pid = existing[0]; sess.set("cf_pid", S.pid);
+    const prof = await ensureProfile(name);
+    // Reclaim a seat: same player profile first (phone refreshed), then same nickname if that seat is offline
+    const mineSeat = Object.entries(ps).find(([id, p]) => p.uid === prof.id);
+    const sameName = Object.entries(ps).find(([id, p]) => p.name.toLowerCase() === name.toLowerCase());
+    if (mineSeat) { S.pid = mineSeat[0]; sess.set("cf_pid", S.pid); }
+    else if (sameName && sameName[0] !== S.pid) {
+      if (sameName[1].online) return toast(`"${name}" is already in this room — pick another nickname`);
+      S.pid = sameName[0]; sess.set("cf_pid", S.pid);
     }
     if (!ps[S.pid]) {
       const a = Object.values(ps).filter(p => p.team === "A").length, b = Object.values(ps).filter(p => p.team === "B").length;
-      await be.set(`rooms/${code}/players/${S.pid}`, { name, team: a <= b ? "A" : "B", joinedAt: be.now(), online: true });
-    }
+      await be.set(`rooms/${code}/players/${S.pid}`, { name, uid: prof.id, team: a <= b ? "A" : "B", joinedAt: be.now(), online: true });
+    } else await be.update(`rooms/${code}/players/${S.pid}`, { name, uid: prof.id });
     enterRoom(code, "player");
   },
   async watch(code) {
@@ -529,7 +617,7 @@ const A = { // actions
     if (!teamList(room, "A").length || !teamList(room, "B").length) return toast("Each team needs at least one player");
     const pool = wordPool(room);
     if (pool.length < 10) return toast("Not enough words — widen the category / difficulty filters");
-    const s = { phase: "ready", round: 1, scores: { A: 0, B: 0 }, rot: { A: 0, B: 0 }, pass: 0, di: 0, log: [], startTeam: "A", lockUntil: 0 };
+    const s = { phase: "ready", round: 1, half: 0, extra: 0, scores: { A: 0, B: 0 }, rot: { A: 0, B: 0 }, pass: 0, di: 0, log: [], startTeam: "A", lockUntil: 0, ps: {}, recorded: false, suddenDeath: false };
     assignGiver(s, room, "A");
     await S.be.update(A.path(), { deck: shuffle(pool).map(x => ({ w: x.w, c: x.c })), state: s });
   },
@@ -548,10 +636,9 @@ const A = { // actions
       if (s.phase !== "playing" || s.giver !== S.pid || s.di !== di || now >= s.endsAt || now < (s.lockUntil || 0)) return;
       const w = (room.deck || [])[(s.di || 0) % (room.deck || [1]).length] || {};
       pushLog(s, { w: w.w, t: s.team, r: "got", by: s.giver });
-      s.roundGot = (s.roundGot || 0) + 1;
+      s.roundGot = (s.roundGot || 0) + 1; bump(s, s.giver, "got");
       if (cfg.mode === "teams") {
         s.scores[s.team] = (s.scores[s.team] || 0) + 1;
-        if (s.scores[s.team] >= cfg.target) { s.phase = "gameover"; s.winner = s.team; return s; }
       } else {
         assignGiver(s, room, other(s.team)); // hot potato: pass to the other team
         s.lockUntil = 0;
@@ -566,7 +653,7 @@ const A = { // actions
       if (cfg.skipMode === "max3" && (s.skips || 0) >= 3) return;
       const w = (room.deck || [])[(s.di || 0) % (room.deck || [1]).length] || {};
       pushLog(s, { w: w.w, t: s.team, r: "skip" });
-      s.skips = (s.skips || 0) + 1;
+      s.skips = (s.skips || 0) + 1; bump(s, s.giver, "skip");
       if (cfg.skipMode === "penalty") s.lockUntil = now + 3000;
       return nextWord(s, now, cfg);
     });
@@ -582,12 +669,17 @@ const A = { // actions
   endRound(round) {
     return A.tx((s, now, cfg) => {
       if (s.phase !== "playing" || s.round !== round || now < s.endsAt) return;
-      s.phase = "roundEnd";
       if (cfg.mode === "teams") s.result = { type: "teams", team: s.team, got: s.roundGot || 0 };
       else {
         const scorer = other(s.team); s.scores[scorer] = (s.scores[scorer] || 0) + 1;
-        s.result = { type: "hot", loser: s.team, scorer, holder: s.giver };
-        if (s.scores[scorer] >= cfg.target) { s.phase = "gameover"; s.winner = scorer; }
+        s.result = { type: "hot", loser: s.team, scorer, holder: s.giver }; bump(s, s.giver, "held");
+      }
+      const roundComplete = cfg.mode === "hot" || (s.half || 0) === 1;
+      s.phase = "roundEnd"; s.suddenDeath = false;
+      if (roundComplete && s.round >= totalRounds(s, cfg)) {
+        const a = s.scores.A || 0, b = s.scores.B || 0;
+        if (a === b) { s.extra = (s.extra || 0) + 1; s.suddenDeath = true; }
+        else { s.phase = "gameover"; s.winner = a > b ? "A" : "B"; }
       }
       return s;
     });
@@ -595,18 +687,39 @@ const A = { // actions
   nextRound() {
     return A.tx((s, now, cfg, room) => {
       if (s.phase !== "roundEnd") return;
-      s.round = (s.round || 1) + 1;
-      const team = cfg.mode === "teams" ? other(s.team) : other(s.startTeam || "A");
-      s.startTeam = team; s.phase = "ready"; s.result = null; s.lockUntil = 0;
+      let team;
+      if (cfg.mode === "teams") {
+        if ((s.half || 0) === 0) { s.half = 1; team = other(s.startTeam || "A"); }
+        else { s.half = 0; s.round = (s.round || 1) + 1; team = s.startTeam || "A"; }
+      } else { s.round = (s.round || 1) + 1; team = other(s.startTeam || "A"); s.startTeam = team; }
+      s.phase = "ready"; s.result = null; s.lockUntil = 0;
       return assignGiver(s, room, team);
     });
   },
   playAgain() {
     return A.tx((s, now, cfg, room) => {
       if (s.phase !== "gameover") return;
-      Object.assign(s, { phase: "ready", round: 1, scores: { A: 0, B: 0 }, log: [], startTeam: "A", winner: null, result: null, lockUntil: 0 });
+      Object.assign(s, { phase: "ready", round: 1, half: 0, extra: 0, scores: { A: 0, B: 0 }, log: [], startTeam: "A", winner: null, result: null, lockUntil: 0, ps: {}, recorded: false, suddenDeath: false });
       return assignGiver(s, room, "A");
     });
+  },
+  async recordGame() {
+    const room = clone(R()), s0 = room.state || {}, code = S.code;
+    const ok = await A.tx(s => { if (s.phase !== "gameover" || s.recorded) return; s.recorded = true; return s; });
+    if (!ok) return;
+    const now = S.be.now(), ps = s0.ps || {}, sc = s0.scores || {};
+    const jobs = Object.entries(realPlayers(room.players)).map(([id, p]) => S.be.transactRaw(p.uid ? `${G}/players/${p.uid}` : `${G}/profiles/${nameKey(p.name)}`, cur => {
+      cur = cur || { games: 0, wins: 0, got: 0, skip: 0, held: 0, a: 0, b: 0, history: [] };
+      const mine = ps[id] || {}, won = p.team === s0.winner;
+      Object.assign(cur, { name: p.name, lastTeam: p.team, lastPlayed: now });
+      cur.games = (cur.games || 0) + 1; cur.wins = (cur.wins || 0) + (won ? 1 : 0);
+      cur.got = (cur.got || 0) + (mine.got || 0); cur.skip = (cur.skip || 0) + (mine.skip || 0); cur.held = (cur.held || 0) + (mine.held || 0);
+      cur[p.team === "A" ? "a" : "b"] = (cur[p.team === "A" ? "a" : "b"] || 0) + 1;
+      cur.history = [{ t: now, room: code, team: p.team, won, got: mine.got || 0, score: `${sc.A || 0}–${sc.B || 0}` }].concat(cur.history || []).slice(0, 10);
+      return cur;
+    }));
+    jobs.push(S.be.transactRaw(`${G}/stats/games`, n => (n || 0) + 1));
+    await Promise.allSettled(jobs);
   },
   toLobby() { return S.be.update(`${A.path()}/state`, { phase: "lobby" }); },
   async leave() {
@@ -655,10 +768,14 @@ function onRoomUpdate() {
   }
   S.prevLogLen = phase === "playing" ? logLen : 0;
   if (S.prevPhase === "playing" && (phase === "roundEnd" || phase === "gameover")) {
-    Snd.buzzer(); vibrate([700]); flash("BZZZT!", "buzz", 1100);
+    Snd.buzz(settings().buzz); vibrate([700]); flash("BZZZT!", "buzz", 1100);
     if (phase === "gameover") setTimeout(() => { Snd.win(); confetti(); }, 1200);
   } else if (S.prevPhase && S.prevPhase !== "gameover" && phase === "gameover") { Snd.win(); confetti(); }
   S.prevPhase = phase;
+  if (phase === "gameover" && !s.recorded && !S.recording) {
+    S.recording = true;
+    setTimeout(() => A.recordGame().catch(console.error).finally(() => S.recording = false), isHost() ? 300 : 4000 + Math.random() * 2000);
+  }
 }
 
 // =====================================================================
@@ -668,17 +785,21 @@ function loop() {
   requestAnimationFrame(loop);
   const s = st(); if (!S.code || s.phase !== "playing" || !S.be) return;
   const now = S.be.now(), left = Math.max(0, s.endsAt - now), frac = s.dur ? left / s.dur : 0;
-  const bar = $("#bar"), tt = $("#timetxt");
-  if (bar && !s.hiddenTimer) { bar.style.width = (frac * 100).toFixed(2) + "%"; bar.style.background = frac > .5 ? "var(--green)" : frac > .2 ? "var(--yellow)" : "var(--red)"; }
-  if (tt) tt.textContent = s.hiddenTimer ? "??" : Math.ceil(left / 1000) + "s";
+  const col = frac > .5 ? "var(--green)" : frac > .2 ? "var(--yellow)" : "var(--red)", secs = s.hiddenTimer ? "??" : Math.ceil(left / 1000);
+  const bar = $("#bar"), tt = $("#timetxt"), bn = $("#bignum"), rc = $("#ringc"), rt = $("#ringtxt");
+  if (bar && !s.hiddenTimer) { bar.style.width = (frac * 100).toFixed(2) + "%"; bar.style.background = col; }
+  if (tt) tt.textContent = s.hiddenTimer ? "??" : secs + "s";
+  if (bn) { bn.textContent = secs; bn.style.color = s.hiddenTimer ? "#a855f7" : col; }
+  if (rc) { rc.style.strokeDashoffset = s.hiddenTimer ? 0 : (326.7 * (1 - frac)).toFixed(1); rc.style.stroke = s.hiddenTimer ? "#a855f7" : col; }
+  if (rt) rt.textContent = secs;
   const wb = $("#wordbar");
   if (wb && s.wordEndsAt) { const start = s.wordEndsAt - 15000, wl = Math.max(0, s.wordEndsAt - now); wb.style.width = Math.min(100, wl / 150) + "%"; const ws = $("#wordsec"); if (ws) ws.textContent = Math.ceil(Math.min(wl, 15000) / 1000) + "s"; }
   const lk = $("#lock");
   if (lk) { const l = (s.lockUntil || 0) - now; lk.classList.toggle("hidden", l <= 0); if (l > 0) lk.querySelector("b").textContent = Math.ceil(l / 1000); const gb = $("#gotBtn"), sb = $("#skipBtn"); if (gb) gb.disabled = l > 0; if (sb) sb.disabled = l > 0 || (settings().skipMode === "max3" && (s.skips || 0) >= 3); }
   // Accelerating ticks (clue-giver + TV screens)
   if (left > 0 && (isGiver() || S.role === "tv")) {
-    const interval = 160 + 840 * frac;            // 1000ms → 160ms as time runs out
-    if (now - S.lastTick >= interval) { S.lastTick = now; Snd.tick(frac < .2); }
+    const style = settings().tick, interval = Snd.tickInterval(style, frac); // speeds up as time runs out
+    if (now - S.lastTick >= interval) { S.lastTick = now; S.tickN = (S.tickN || 0) + 1; Snd.tickStyle(style, frac, S.tickN); }
   }
   // Authority: host device or the clue-giver ends the round instantly; anyone else after a grace period
   const auth = isHost() || isGiver();
@@ -709,9 +830,10 @@ function header() {
 
 function scoresHTML() {
   const s = st(), cfg = settings(), sc = s.scores || { A: 0, B: 0 };
-  const pips = t => `<div class="pips">${Array.from({ length: cfg.target }, (_, i) => `<i class="${i < (sc[t] || 0) ? "f" : ""}"></i>`).join("")}</div>`;
   const act = t => (s.phase === "playing" || s.phase === "ready") && s.team === t ? "active" : "";
-  return `<div class="scores">${["A", "B"].map(t => `<div class="score ${t} ${act(t)}"><div><div class="nm">Team ${t}</div>${pips(t)}</div><div class="pts">${sc[t] || 0}</div></div>`).join("")}</div>`;
+  const total = totalRounds(s, cfg);
+  const rl = s.phase === "gameover" ? "Final score" : `Round <b>${s.round || 1}</b> of <b>${total}</b>${cfg.mode === "teams" ? ` · Team ${s.team}'s turn` : ""}${(s.extra || 0) > 0 ? `<span class="sd">SUDDEN DEATH</span>` : ""}`;
+  return `<div class="scores">${["A", "B"].map(t => `<div class="score ${t} ${act(t)}"><div class="nm">Team ${t}</div><div class="pts">${sc[t] || 0}</div></div>`).join("")}</div><div class="roundlbl">${rl}</div>`;
 }
 
 function renderHome(app) {
@@ -722,7 +844,8 @@ function renderHome(app) {
     : `<div id="connBanner" class="banner ${S.conn ? "ok" : ""}">${connText()}</div>`;
   app.innerHTML = `
     <img class="logo" src="${LOGO}" alt="Clue Frenzy">
-    <p class="center muted" style="margin:4px 0 14px;font-size:17px">The frantic describe-it party game. Phones in hand, no app needed.</p>
+    <p class="center muted" style="margin:4px 0 6px;font-size:17px">The frantic describe-it party game. Phones in hand, no app needed.</p>
+    <div class="gp">🎉 Games played: <b id="gamesPlayed">${S.gamesPlayed == null ? "–" : S.gamesPlayed.toLocaleString()}</b></div>
     <div class="tabs" role="tablist">
       <button class="${tab === "join" ? "on" : ""}" data-tab="join">Join</button>
       <button class="${tab === "host" ? "on" : ""}" data-tab="host">Host</button>
@@ -731,18 +854,18 @@ function renderHome(app) {
     <div class="card col" style="margin-top:12px">
     ${tab === "join" ? `
       <form id="joinForm" class="col">
-        <div><label class="lbl" for="jCode">Room code</label><input id="jCode" class="inp code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="${esc(last?.code || "")}" required></div>
-        <div><label class="lbl" for="jName">Nickname</label><input id="jName" class="inp" maxlength="16" autocomplete="nickname" placeholder="Your name" value="${esc(store.get("cf_name", ""))}" required></div>
+        <div><label class="lbl" for="jCode">Room code</label><input id="jCode" class="inp code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="4-letter code" value="${esc(last?.code || "")}" required></div>
+        <div><label class="lbl" for="jName">Nickname</label><input id="jName" class="inp" maxlength="16" autocomplete="nickname" placeholder="Your name" value="${esc(store.get("cf_name", ""))}" required><div class="wb" id="wbJ"></div></div>
         <button class="btn primary" type="submit">Join Game</button>
       </form>` : tab === "host" ? `
       <form id="hostForm" class="col">
-        <div><label class="lbl" for="hName">Your nickname</label><input id="hName" class="inp" maxlength="16" placeholder="Your name" value="${esc(store.get("cf_name", ""))}"></div>
+        <div><label class="lbl" for="hName">Your nickname</label><input id="hName" class="inp" maxlength="16" placeholder="Your name" value="${esc(store.get("cf_name", ""))}"><div class="wb" id="wbH"></div></div>
         <button class="btn primary" type="submit" data-host="play">🎮 Create Room &amp; Play</button>
         <button class="btn cyan" type="button" data-act="hostTV">📺 Create Room on a TV / shared screen</button>
         <p class="hint">TV mode makes this screen the scoreboard and timer that everyone can see; players join from their phones.</p>
       </form>` : `
       <form id="tvForm" class="col">
-        <div><label class="lbl" for="tCode">Room code</label><input id="tCode" class="inp code" maxlength="4" autocomplete="off" placeholder="ABCD" value="${esc(last?.code || "")}" required></div>
+        <div><label class="lbl" for="tCode">Room code</label><input id="tCode" class="inp code" maxlength="4" autocomplete="off" placeholder="4-letter code" value="${esc(last?.code || "")}" required></div>
         <button class="btn cyan" type="submit">📺 Show this room on this screen</button>
         <p class="hint">Opens a big-screen scoreboard for a room that already exists.</p>
       </form>`}
@@ -753,12 +876,14 @@ function renderHome(app) {
         <li>Players split into Team A and Team B.</li>
         <li>The clue-giver's phone buzzes and shows the secret word. Describe it without saying the word, rhymes, or "sounds like"!</li>
         <li><b>Hot Potato (classic):</b> when your team guesses it, tap <b>Got It</b> — the word passes to the other team. Whoever is holding when the buzzer goes off loses; the other team scores.</li>
-        <li><b>Team Turns:</b> each Got It scores a point for the clue-giver's team before the timer runs out.</li>
-        <li>First team to 7 points wins!</li>
+        <li><b>Team Turns:</b> each round, both teams get one turn on the clock. Every Got It scores a point.</li>
+        <li>The team with the most points after the last round wins (5 rounds unless the host changes it). Tied? Sudden death!</li>
       </ol></details>
+    <button class="btn" style="margin-top:12px" data-act="stats">🏆 Player Stats</button>
     <div style="margin-top:12px">${modeBanner}</div>
     ${S.be.kind === "firebase" ? `<p class="center" style="margin-top:10px"><button class="btn small ghost" data-act="useLocal">Use offline demo mode instead</button></p>` : ""}
   `;
+  setTimeout(afterHome);
 }
 
 function connText() {
@@ -785,18 +910,24 @@ function vLobby() {
       <div class="team B"><h3 class="tB">Team B</h3>${team("B")}</div>
     </div>
     <div class="row" style="margin-top:10px">
-      ${S.role === "player" ? `<button class="btn small grow" data-act="switch">⇄ Switch my team</button>` : ""}
+      ${S.role === "player" ? `<button class="btn small grow" data-act="switch">⇄ Switch my team</button><button class="btn small grow" data-act="rename">✏️ Change my name</button>` : ""}
       ${host ? `<button class="btn small grow" data-act="shuffle">🔀 Shuffle teams</button>` : ""}
     </div>
     <div class="card" style="margin-top:12px">
       <h2 style="font-size:24px">${host ? "Game Settings" : "Game Settings <span class='muted' style='font-size:14px'>(host controls)</span>"}</h2>
       <div class="setting"><label class="lbl">Mode</label>${seg("mode", [["hot", "🥔 Hot Potato"], ["teams", "🔁 Team Turns"]])}
-        <div class="hint">${cfg.mode === "hot" ? "Word passes to the other team after each Got It. Holding it at the buzzer = other team scores." : "Each team gets the full timer. Every Got It = 1 point."}</div></div>
+        <div class="hint">${cfg.mode === "hot" ? "Word passes to the other team after each Got It. Holding it at the buzzer = other team scores." : "Each round, both teams get the full timer once. Every Got It = 1 point."}</div></div>
+      <div class="setting"><label class="lbl">Number of rounds</label>
+        <div class="stepper">${host ? `<button data-act="rounds" data-d="-1" aria-label="Fewer rounds">−</button>` : ""}<span class="val">${String(cfg.rounds || 5).padStart(2, "0")}</span>${host ? `<button data-act="rounds" data-d="1" aria-label="More rounds">+</button>` : ""}</div>
+        <div class="hint">1–20 rounds. Most points at the end wins; a tie goes to sudden death.</div></div>
       <div class="setting"><label class="lbl">Round timer</label>${seg("timer", [[45, "45s"], [60, "60s"], [90, "90s"], ["random", "🎲 Hidden"]])}
         ${cfg.timer === "random" ? `<div class="hint">Random 40–90s, hidden from everyone. The ticking speeds up as time runs out…</div>` : ""}</div>
       <div class="setting"><label class="lbl">15-second limit per word</label>${seg("wordLimit", [[false, "Off"], [true, "On"]])}</div>
       <div class="setting"><label class="lbl">Skips</label>${seg("skipMode", [["unlimited", "Unlimited"], ["max3", "Max 3 / turn"], ["penalty", "3s penalty"]])}</div>
-      <div class="setting"><label class="lbl">Points to win</label>${seg("target", [[5, "5"], [7, "7"], [10, "10"]])}</div>
+      <div class="setting"><label class="lbl">Countdown clock</label>${seg("clock", [["bar", "▬ Bar"], ["numbers", "🔢 Big Numbers"], ["ring", "⭕ Ring"]])}</div>
+      <div class="setting"><label class="lbl">Countdown sound</label>${seg("tick", [["beep", "📟 Beep"], ["clock", "⏱️ Tick-Tock"], ["heartbeat", "💓 Heartbeat"], ["bloop", "🫧 Bloop"], ["off", "🔕 Off"]])}
+        ${host ? `<div class="hint">Tap one to hear it. It speeds up as time runs out.</div>` : ""}</div>
+      <div class="setting"><label class="lbl">Buzzer sound</label>${seg("buzz", [["classic", "📢 Classic"], ["horn", "📯 Air Horn"], ["fail", "🎺 Sad Trombone"], ["alarm", "🚨 Alarm"], ["boom", "💥 Boom"]])}</div>
       <div class="setting"><label class="lbl">Difficulty</label>${multi("diffs", DIFFS)}
         <div class="seg ${host ? "" : "ro"}" style="margin-top:6px"><button data-set="ffOnly" data-val='${JSON.stringify(!cfg.ffOnly)}' class="${cfg.ffOnly ? "on" : ""}">👨‍👩‍👧 Family-Friendly only</button></div></div>
       <div class="setting"><label class="lbl">Categories</label>${multi("cats", allCategories(room))}</div>
@@ -835,11 +966,13 @@ function vReady() {
       <div class="sub">${s.giver ? `<b>${esc(pname(s.giver))}</b> (Team ${s.team}) is up. Waiting for them to start…` : "A team has no players."}</div></div>
     ${S.role === "player" && me()?.team === s.team ? `<p class="center" style="font-size:20px;margin-top:14px">Your team guesses first — get ready! 🧠</p>` : ""}
     ${!s.giver && isHost() ? `<button class="btn" style="margin-top:12px" data-act="lobby">↩ Back to lobby</button>` : ""}
-    <p class="hint center" style="margin-top:12px">${cfg.mode === "hot" ? "Hot Potato" : "Team Turns"} · ${cfg.timer === "random" ? "hidden timer" : cfg.timer + "s"} · first to ${cfg.target}</p>`;
+    <p class="hint center" style="margin-top:12px">${cfg.mode === "hot" ? "Hot Potato" : "Team Turns"} · ${cfg.timer === "random" ? "hidden timer" : cfg.timer + "s"} · ${cfg.rounds || 5} rounds</p>`;
 }
 
-function timerHTML() {
-  const s = st();
+function timerHTML(compact) {
+  const s = st(), style = settings().clock;
+  if (style === "numbers") return `<div id="bignum" class="bignum ${compact ? "sm" : ""} ${s.hiddenTimer ? "pulse" : ""}"></div>`;
+  if (style === "ring") return `<div class="ringwrap ${compact ? "sm" : ""} ${s.hiddenTimer ? "ringhidden" : ""}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#0d1430" stroke-width="12"/><circle id="ringc" cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="rt" id="ringtxt"></div></div>`;
   return `<div class="row" style="margin:12px 0"><div class="barwrap grow"><div id="bar" class="bar ${s.hiddenTimer ? "hidden-timer" : ""}"></div></div><div class="timetxt" id="timetxt"></div></div>`;
 }
 function logHTML(s, revealSkips = true) {
@@ -853,7 +986,7 @@ function vPlaying() {
   if (isGiver()) {
     const skipLeft = cfg.skipMode === "max3" ? 3 - (s.skips || 0) : null;
     const skipLabel = cfg.skipMode === "max3" ? `Skip (${skipLeft} left)` : cfg.skipMode === "penalty" ? "Skip (3s penalty)" : "Skip";
-    return scoresHTML() + timerHTML() + `
+    return scoresHTML() + timerHTML(true) + `
       <div class="wordcard"><div class="cat">${esc(w.c)}</div><div class="word">${esc(w.w)}</div>
         ${cfg.wordLimit ? `<div class="wordbar"><div id="wordbar"></div></div><div class="cat" style="margin-top:4px">Word time <span id="wordsec"></span></div>` : ""}
         <div id="lock" class="lock hidden">Skip penalty<b>3</b></div></div>
@@ -874,23 +1007,33 @@ function vPlaying() {
 }
 
 function vRoundEnd() {
-  const s = st(), r = s.result || {};
+  const s = st(), r = s.result || {}, cfg = settings();
   const headline = r.type === "hot"
     ? `<div class="big">Team ${r.scorer} scores!</div><div class="sub">⏰ The buzzer caught <b>${esc(pname(r.holder))}</b> holding it for Team ${r.loser}.</div>`
     : `<div class="big">Team ${r.team} got ${r.got}!</div><div class="sub">${r.got === 1 ? "1 word" : r.got + " words"} this round.</div>`;
   return scoresHTML() + `
     <div class="status ${r.scorer || r.team || "N"}" style="margin-top:14px">${headline}</div>
+    ${s.suddenDeath ? `<div class="banner" style="margin-top:12px;font-size:17px;text-align:center">⚡ It's a tie after ${cfg.rounds || 5} round${(cfg.rounds || 5) == 1 ? "" : "s"} — <b>SUDDEN DEATH</b> round next!</div>` : ""}
     <div class="card" style="margin-top:12px"><label class="lbl">This round</label>${logHTML(s) || `<p class="muted">No words played.</p>`}</div>
     <div class="spacer"></div>
     <button class="btn primary" style="margin-top:16px" data-act="next">Next Round ▶</button>`;
 }
 
+function playerTable(s) {
+  const hot = settings().mode === "hot", ps = s.ps || {};
+  const rows = Object.entries(players()).map(([id, p]) => ({ id, p, x: ps[id] || {} })).sort((a, b) => (b.x.got || 0) - (a.x.got || 0) || (a.x.held || 0) - (b.x.held || 0));
+  const mvp = rows[0] && (rows[0].x.got || 0) > 0 ? rows[0].id : null;
+  return `<div class="card" style="margin-top:12px"><label class="lbl">Player scorecard</label>
+    <table class="pt"><tr><th>Player</th><th>Team</th><th>Got</th><th>Skips</th>${hot ? "<th>Buzzed</th>" : ""}</tr>
+    ${rows.map(r => `<tr><td>${r.id === mvp ? "⭐ " : ""}${esc(r.p.name)}${r.id === S.pid ? " <span class='muted'>(you)</span>" : ""}</td><td class="t${r.p.team}">${r.p.team}</td><td>${r.x.got || 0}</td><td>${r.x.skip || 0}</td>${hot ? `<td>${r.x.held || 0}</td>` : ""}</tr>`).join("")}
+    </table><p class="hint">⭐ MVP = most words gotten as clue-giver.${hot ? " Buzzed = caught holding the word at the buzzer." : ""} Saved to everyone's Player Stats.</p></div>`;
+}
 function vGameOver() {
   const s = st();
   return scoresHTML() + `
     <div class="status ${s.winner}" style="margin-top:14px"><div class="big">🏆 Team ${s.winner} wins!</div>
-      <div class="sub">${teamList(R(), s.winner).map(id => esc(pname(id))).join(" · ")}</div></div>
-    <div class="card" style="margin-top:12px"><label class="lbl">Last round</label>${logHTML(s) || ""}</div>
+      <div class="sub">${(s.scores || {}).A || 0} – ${(s.scores || {}).B || 0} · ${teamList(R(), s.winner).map(id => esc(pname(id))).join(" · ")}</div></div>
+    ${playerTable(s)}
     <div class="spacer"></div>
     ${isHost() ? `<div class="col" style="margin-top:16px"><button class="btn primary" data-act="again">🔁 Play Again (same teams)</button><button class="btn" data-act="lobby">↩ Back to lobby (change teams/settings)</button></div>`
       : `<p class="center muted pulse" style="margin-top:16px">Waiting for the host…</p>`}`;
@@ -904,7 +1047,12 @@ document.addEventListener("click", async e => {
   if (!t) return;
   if (t.dataset.close) { $("#" + t.dataset.close).classList.add("hidden"); return; }
   if (t.dataset.tab) { S.homeTab = t.dataset.tab; render(); return; }
-  if (t.dataset.set && isHost()) { A.setSetting(t.dataset.set, JSON.parse(t.dataset.val)); return; }
+  if (t.dataset.set && isHost()) {
+    const k = t.dataset.set, v = JSON.parse(t.dataset.val);
+    if (k === "tick") { Snd.unlock(); [1, .6, .3, .1].forEach((f, i) => setTimeout(() => Snd.tickStyle(v, f, i), i * 380)); }
+    if (k === "buzz") { Snd.unlock(); Snd.buzz(v); }
+    A.setSetting(k, v); return;
+  }
   if (t.dataset.multi && isHost()) {
     const key = t.dataset.multi, v = t.dataset.val, cur = settings()[key] || [];
     const next = cur.includes(v) ? cur.filter(x => x !== v) : cur.concat(v);
@@ -915,9 +1063,13 @@ document.addEventListener("click", async e => {
   try {
     switch (act) {
       case "sound": openSound(); break;
+      case "stats": openStats(); break;
+      case "rename": { const n = await promptBox("Change your name", me()?.name || ""); if (n != null) await renameMe(n); break; }
+      case "useCode": await useCode($("#codeIn").value); break;
+      case "rounds": { const n = Math.max(1, Math.min(20, (Number(settings().rounds) || 5) + Number(t.dataset.d))); A.setSetting("rounds", n); break; }
       case "leave": if (await confirmBox("Leave this room?")) A.leave(); break;
       case "hostTV": await A.createRoom("", true); break;
-      case "useLocal": S.be = makeLocalBackend(); render(); break;
+      case "useLocal": S.be = makeLocalBackend(); watchCounter(); render(); break;
       case "switch": A.switchTeam(); break;
       case "move": A.switchTeam(t.dataset.id); break;
       case "kick": A.kick(t.dataset.id); break;
@@ -993,6 +1145,57 @@ $("#cwRestore").addEventListener("click", async () => {
   setTimeout(renderCustomList, 150); toast("Restored your saved lists");
 });
 
+// Player stats
+async function openStats() {
+  $("#statsSheet").classList.remove("hidden");
+  const body = $("#statsBody"); body.innerHTML = `<p class="muted">Loading…</p>`;
+  let profs = {}, legacy = {};
+  try { [profs, legacy] = await Promise.all([S.be.get(`${G}/players`), S.be.get(`${G}/profiles`)]); } catch (e) { body.innerHTML = `<p class="muted">Couldn't load stats.</p>`; return; }
+  const prof = myProfile();
+  const mine = prof && profs && profs[prof.id];
+  const codeBox = `<div class="card" style="margin-bottom:10px">
+      ${prof ? `<div>Your player code: <b class="disp" style="font-size:28px;letter-spacing:4px;color:var(--yellow)">${esc(prof.code || "—")}</b></div>
+        <p class="hint">Save this. On a new phone or browser, enter it below to bring your stats with you.${mine && mine.name ? ` Linked to <b style="color:#fff">${esc(mine.name)}</b>.` : ""}</p>`
+        : `<p class="hint" style="margin-top:0">You'll get a player code the first time you join a game.</p>`}
+      <div class="row" style="margin-top:8px"><input id="codeIn" class="inp" maxlength="4" placeholder="Player code" style="text-transform:uppercase;letter-spacing:4px;font-size:18px;padding:10px 12px"><button class="btn small" data-act="useCode">Use code</button></div>
+    </div>`;
+  const list = Object.entries(profs || {}).map(([id, p]) => ({ ...p, _me: prof && id === prof.id }))
+    .concat(Object.values(legacy || {}).filter(p => p && !p.claimedBy))
+    .filter(p => p && p.name && p.games).sort((a, b) => (b.wins || 0) - (a.wins || 0) || (b.got || 0) - (a.got || 0));
+  if (!list.length) { body.innerHTML = codeBox + `<p class="muted">No finished games yet. Play one!</p>`; return; }
+  const date = t => { try { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }); } catch { return ""; } };
+  body.innerHTML = list.map((p, i) => {
+    const pct = p.games ? Math.round(100 * (p.wins || 0) / p.games) : 0;
+    return `<details><summary><b style="width:26px">${i + 1}.</b><b class="grow">${esc(p.name)}${p._me ? " <span class='muted' style='font-size:13px'>(you)</span>" : ""}</b><span class="muted" style="font-size:14px">${p.wins || 0}W · ${p.games || 0}G · ${pct}%</span></summary>
+      <div class="hist">Words gotten: <b style="color:#fff">${p.got || 0}</b> · Skips: ${p.skip || 0} · Buzzed: ${p.held || 0}<br>
+      Played on Team A ${p.a || 0}× · Team B ${p.b || 0}× · Last team: <span class="t${p.lastTeam}">${p.lastTeam || "–"}</span><br>
+      ${(p.history || []).map(h => `${date(h.t)} · Team <span class="t${h.team}">${h.team}</span> · ${h.won ? "🏆 Won" : "Lost"} ${esc(h.score)} · ${h.got} words`).join("<br>")}</div></details>`;
+  }).join("");
+  body.innerHTML = codeBox + body.innerHTML;
+}
+async function welcomeBack(inputId, outId) {
+  const el = $("#" + inputId), out = $("#" + outId); if (!el || !out || !S.be) return;
+  const name = el.value.trim(); if (!name) { out.textContent = ""; return; }
+  try {
+    const prof = myProfile();
+    if (prof) {
+      const p = await S.be.get(`${G}/players/${prof.id}`);
+      if ($("#" + inputId)?.value.trim() !== name) return;
+      if (!p || !p.games) { out.textContent = ""; return; }
+      const renamed = p.name && p.name.toLowerCase() !== name.toLowerCase();
+      out.textContent = `👋 Welcome back${p.name ? ", " + p.name : ""}! ${p.games} game${p.games > 1 ? "s" : ""} · ${p.wins || 0} win${p.wins === 1 ? "" : "s"}` + (renamed ? ` · your stats will follow you as “${name}”` : ` · ${p.got || 0} word${p.got === 1 ? "" : "s"} gotten`);
+    } else {
+      const p = await S.be.get(`${G}/profiles/${nameKey(name)}`);
+      if ($("#" + inputId)?.value.trim() !== name) return;
+      out.textContent = p && p.games && !p.claimedBy ? `👋 Found ${p.games} game${p.games > 1 ? "s" : ""} for ${p.name} — they'll be linked to this phone when you play.` : "";
+    }
+  } catch { out.textContent = ""; }
+}
+document.addEventListener("input", e => {
+  if (e.target.id === "jName" || e.target.id === "hName") { clearTimeout(welcomeBack.t); const id = e.target.id; welcomeBack.t = setTimeout(() => welcomeBack(id, id === "jName" ? "wbJ" : "wbH"), 450); }
+});
+function afterHome() { welcomeBack("jName", "wbJ"); welcomeBack("hName", "wbH"); }
+
 // Sound sheet
 function openSound() { syncSoundUI(); $("#soundSheet").classList.remove("hidden"); }
 function syncSoundUI() {
@@ -1003,7 +1206,7 @@ function syncSoundUI() {
 $("#vol").addEventListener("input", e => { Snd.vol = +e.target.value; if (Snd.vol > 0 && Snd.muted) Snd.muted = false; store.set("cf_vol", Snd.vol); store.set("cf_muted", Snd.muted); Snd.apply(); syncSoundUI(); clearTimeout(Snd.pv); Snd.pv = setTimeout(() => Snd.tick(), 80); });
 $("#muteBtn").addEventListener("click", () => { Snd.muted = !Snd.muted; store.set("cf_muted", Snd.muted); Snd.apply(); syncSoundUI(); if (S.code) render(); });
 $("#testChime").addEventListener("click", () => { Snd.unlock(); Snd.chime(); });
-$("#testBuzz").addEventListener("click", () => { Snd.unlock(); Snd.buzzer(); });
+$("#testBuzz").addEventListener("click", () => { Snd.unlock(); Snd.buzz(S.room ? settings().buzz : "classic"); });
 $("#testVib").addEventListener("click", () => { if (!navigator.vibrate) toast("This browser doesn't support vibration"); vibrate([200, 100, 200]); });
 document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e => { if (e.target === sh) sh.classList.add("hidden"); }));
 
@@ -1017,6 +1220,18 @@ function confirmBox(msg) {
   });
 }
 
+function promptBox(title, value) {
+  return new Promise(res => {
+    const d = document.createElement("div"); d.className = "sheet";
+    d.innerHTML = `<div class="panel col"><h2>${esc(title)}</h2><input class="inp" maxlength="16" value="${esc(value)}"><p class="hint">Your stats stay with you when you change your name.</p><div class="row"><button class="btn grow" data-no>Cancel</button><button class="btn primary grow" data-yes>Save</button></div></div>`;
+    const inp = d.querySelector("input");
+    const done = v => { d.remove(); res(v); };
+    d.addEventListener("click", e => { if (e.target.closest("[data-yes]")) done(inp.value); else if (e.target === d || e.target.closest("[data-no]")) done(null); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") done(inp.value); });
+    document.body.appendChild(d); setTimeout(() => inp.select(), 50);
+  });
+}
+
 // Keep the screen awake while in a room (where supported)
 let wake = null;
 async function keepAwake() { try { if (S.code && "wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } } catch {} }
@@ -1026,6 +1241,10 @@ document.addEventListener("click", keepAwake);
 // =====================================================================
 //  BOOT
 // =====================================================================
+function watchCounter() {
+  try { S.unCounter && S.unCounter(); } catch {}
+  S.unCounter = S.be.on(`${G}/stats/games`, n => { S.gamesPlayed = n || 0; const el = $("#gamesPlayed"); if (el) el.textContent = S.gamesPlayed.toLocaleString(); });
+}
 (async function boot() {
   render();
   const forceLocal = /[?&]local\b/.test(location.search);
@@ -1034,6 +1253,7 @@ document.addEventListener("click", keepAwake);
     catch (err) { console.warn("Firebase unavailable, using local demo mode:", err); }
   }
   if (!S.be) S.be = makeLocalBackend();
+  watchCounter();
   // Auto-rejoin after a refresh
   const ses = sess.get("cf_session");
   if (ses?.code) {
