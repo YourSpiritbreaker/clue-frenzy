@@ -183,6 +183,8 @@ body.tv table.pt{font-size:24px}
 .lb summary::-webkit-details-marker{display:none}
 .lb .hist{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
 
+.foot{text-align:center;font-size:12px;color:#fff;opacity:.85;margin-top:14px;font-weight:700}
+
 /* TV */
 body.tv .bigcode{font-size:120px}
 body.tv .score .pts{font-size:80px}
@@ -562,6 +564,9 @@ async function useCode(code) {
   openStats(); if (!S.code) render();
 }
 
+// Every game started (finished or not) adds 1. The first count picks up previously completed games.
+function countStart() { return S.be.transactRaw(`${G}/stats/started`, n => (n == null ? (S.gamesCompleted || 0) : n) + 1).catch(console.warn); }
+
 function bump(s, pid, k) { if (!pid) return; s.ps = s.ps || {}; s.ps[pid] = s.ps[pid] || { got: 0, skip: 0, held: 0 }; s.ps[pid][k] = (s.ps[pid][k] || 0) + 1; }
 const totalRounds = (s, cfg) => Number(cfg.rounds || 5) + (s.extra || 0);
 function pushLog(s, entry) { s.log = (s.log || []).concat([entry]).slice(-40); }
@@ -620,6 +625,7 @@ const A = { // actions
     const s = { phase: "ready", round: 1, half: 0, extra: 0, scores: { A: 0, B: 0 }, rot: { A: 0, B: 0 }, pass: 0, di: 0, log: [], startTeam: "A", lockUntil: 0, ps: {}, recorded: false, suddenDeath: false };
     assignGiver(s, room, "A");
     await S.be.update(A.path(), { deck: shuffle(pool).map(x => ({ w: x.w, c: x.c })), state: s });
+    countStart();
   },
   tx(fn) { return S.be.transact(`${A.path()}/state`, cur => fn(cur, S.be.now(), settings(), R())); },
   beginRound() {
@@ -845,7 +851,7 @@ function renderHome(app) {
   app.innerHTML = `
     <img class="logo" src="${LOGO}" alt="Clue Frenzy">
     <p class="center muted" style="margin:4px 0 6px;font-size:17px">The frantic describe-it party game. Phones in hand, no app needed.</p>
-    <div class="gp">🎉 Games played: <b id="gamesPlayed">${S.gamesPlayed == null ? "–" : S.gamesPlayed.toLocaleString()}</b></div>
+    <div class="gp">🎉 Games played: <b class="gpN">${gpText()}</b></div>
     <div class="tabs" role="tablist">
       <button class="${tab === "join" ? "on" : ""}" data-tab="join">Join</button>
       <button class="${tab === "host" ? "on" : ""}" data-tab="host">Host</button>
@@ -939,7 +945,8 @@ function vLobby() {
     ${host ? `<button class="btn primary" data-act="start" ${teamList(room, "A").length && teamList(room, "B").length ? "" : "disabled"}>▶ Start Game</button>
       ${teamList(room, "A").length && teamList(room, "B").length ? "" : `<p class="hint center">Need at least one player on each team.</p>`}`
       : `<p class="center muted pulse" style="font-size:18px">Waiting for the host to start…</p>`}
-    </div>`;
+    </div>
+    <div class="foot">Clue Frenzy games played: <span class="gpN">${gpText()}</span></div>`;
 }
 
 function statusFor(s) {
@@ -1080,7 +1087,7 @@ document.addEventListener("click", async e => {
       case "got": vibrate(40); await A.gotIt(); break;
       case "skip": vibrate(20); Snd.skip(); await A.skip(); break;
       case "next": await A.nextRound(); break;
-      case "again": await A.playAgain(); break;
+      case "again": if (await A.playAgain()) countStart(); break;
       case "lobby": await A.toLobby(); break;
     }
   } catch (err) { console.error(err); toast(errMsg(err)); }
@@ -1241,9 +1248,12 @@ document.addEventListener("click", keepAwake);
 // =====================================================================
 //  BOOT
 // =====================================================================
+const gpText = () => S.gamesStarted == null ? "–" : Math.max(S.gamesStarted, S.gamesCompleted || 0).toLocaleString();
 function watchCounter() {
-  try { S.unCounter && S.unCounter(); } catch {}
-  S.unCounter = S.be.on(`${G}/stats/games`, n => { S.gamesPlayed = n || 0; const el = $("#gamesPlayed"); if (el) el.textContent = S.gamesPlayed.toLocaleString(); });
+  try { S.unCounter && S.unCounter(); S.unCounter2 && S.unCounter2(); } catch {}
+  const show = () => document.querySelectorAll(".gpN").forEach(el => el.textContent = gpText());
+  S.unCounter = S.be.on(`${G}/stats/started`, n => { S.gamesStarted = n || 0; show(); });
+  S.unCounter2 = S.be.on(`${G}/stats/games`, n => { S.gamesCompleted = n || 0; show(); });
 }
 (async function boot() {
   render();
